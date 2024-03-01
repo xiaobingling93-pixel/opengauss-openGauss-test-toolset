@@ -12,6 +12,7 @@
 | 02_sysbench  | 压测 | sysbench模型工具                       |
 | 03_hybench   | 压测 | hybench模型工具                        |
 | 04_datakit   | 综合 | 安装、部署、迁移、开发、运维、调试工具 |
+| 05_yat       | 测试 | openGauss自动化测试工具                |
 
 
 
