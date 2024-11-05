@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.opengauss.mapper.TableOrderMapper">
+    <resultMap id="tableMap" type="org.opengauss.vo.TableOrderVo">
+        <id property="orderId" column="order_id" />
+        <result property="userId" column="user_id"/>
+        <result property="data" column="data"/>
+    </resultMap>
+    <sql id="tableName">
+        t_order
+    </sql>
+    <sql id="tableNameInclude">
+        from
+        <include refid="tableName" />
+    </sql>
+    <sql id="tableSelectAll">
+        select *
+        <include refid="tableNameInclude" />
+    </sql>
+    <sql id="whereCondition">
+        <where>
+        <if test="orderId > -1000">
+            order_id = #{orderId}
+        </if>
+        <if test="userId > -1000">
+            and user_id = #{userId}
+        </if>
+        <if test="data != null and data != ''">
+            and data = #{data}
+        </if>
+        </where>
+    </sql>
+    <select id="selectAll" resultMap="tableMap" flushCache="true">
+        <include refid="tableSelectAll"></include>
+    </select>
+    <select id="selectById" resultMap="tableMap">
+        <include refid="tableSelectAll"></include>
+        where order_id = #{orderId}
+    </select>
+    <select id="selectByCondition" resultMap="tableMap">
+        <include refid="tableSelectAll"></include>
+        <include refid="whereCondition"></include>
+    </select>
+    <delete id="deleteByCondition" parameterType="org.opengauss.vo.TableOrderVo">
+        delete
+        <include refid="tableNameInclude"></include>
+        <include refid="whereCondition"></include>
+    </delete>
+    <update id="updateByCondition">
+        update
+        <include refid="tableName"></include>
+        <set>
+            <if test="setVo.orderId > -1000">
+                order_id = #{setVo.orderId}
+            </if>
+            <if test="setVo.userId > -1000">
+                user_id = #{setVo.userId}
+            </if>
+            <if test="setVo.data != null and setVo.data != ''">
+                data = #{setVo.data,jdbcType=VARCHAR}
+            </if>
+        </set>
+        <where>
+            <if test="conditionVo.orderId > -1000">
+                order_id = #{conditionVo.orderId}
+            </if>
+            <if test="conditionVo.userId > -1000">
+                and user_id = #{conditionVo.userId}
+            </if>
+            <if test="conditionVo.data != null and conditionVo.data != ''">
+                and data = #{conditionVo.data}
+            </if>
+        </where>
+    </update>
+</mapper>

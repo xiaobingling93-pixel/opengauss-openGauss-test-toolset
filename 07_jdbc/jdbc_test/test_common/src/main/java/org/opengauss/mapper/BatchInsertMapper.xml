@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.opengauss.mapper.BatchInsertMapper">
+    <resultMap id="batchInsertVo" type="org.opengauss.vo.BatchInsertVo">
+        <id property="id" column="id" />
+        <result property="data" column="data"></result>
+    </resultMap>
+    <sql id="testBatchName">
+        t_test_batch
+    </sql>
+    <sql id="testBatchNameInclude">
+        from
+        <include refid="testBatchName" />
+    </sql>
+    <select id="getById" resultMap="batchInsertVo">
+        select *
+        <include refid="testBatchNameInclude" />
+        where id = #{id}
+    </select>
+    
+    <select id="test111" resultMap="batchInsertVo">
+        select *
+        <include refid="testBatchNameInclude"></include>
+<!--        where data like #{name}-->
+<!--        where data like '${name}'-->
+        where data like '%${name}%'
+        where data like '%' || #{name} || '%'
+    </select>
+</mapper>

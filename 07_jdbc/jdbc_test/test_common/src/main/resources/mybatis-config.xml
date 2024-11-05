@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <settings>
+        <setting name="cacheEnabled" value="false"/>
+        <setting name="localCacheScope" value="STATEMENT"/>
+<!--        <setting name="logImpl" value="SLF4J"/>-->
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+    <typeAliases>
+        <typeAlias alias="jsonbVo" type="org.opengauss.vo.JsonbVo" />
+        <typeAlias alias="blobVo" type="org.opengauss.vo.BlobVo" />
+        <typeAlias alias="byteaVo" type="org.opengauss.vo.ByteaVo" />
+        <typeAlias alias="dateTimestampVo" type="org.opengauss.vo.DateTimestampVo" />
+    </typeAliases>
+    <plugins>
+        <plugin interceptor="org.opengauss.intercept.SelfIntercept" />
+<!--        <plugin interceptor="StmtIntercept" />-->
+<!--        <plugin interceptor="ParamIntercept" />-->
+<!--        <plugin interceptor="ResultIntercept" />-->
+    </plugins>
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${driver}"/>
+                <property name="url" value="${url}"/>
+                <property name="username" value="${user}"/>
+                <property name="password" value="${passwd}"/>
+<!--                <property name="initialSize" value="1"/>-->
+<!--                <property name="maxActive" value="20"/>-->
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <mapper resource="bin/common/mapper/JsonbMapper.xml"/>
+        <mapper resource="bin/common/mapper/BlobMapper.xml"/>
+        <mapper resource="bin/common/mapper/ByteaMapper.xml"/>
+<!--        <mapper class="BatchInsertMapper" />-->
+        <mapper resource="bin/common/mapper/BatchInsertMapper.xml" />
+        <mapper resource="bin/common/mapper/TableOrderMapper.xml"/>
+        <mapper resource="bin/common/mapper/DateTimestampMapper.xml"/>
+    </mappers>
+</configuration>

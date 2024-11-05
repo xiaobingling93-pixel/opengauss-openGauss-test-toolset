@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.opengauss.mapper.JsonbMapper">
+    <resultMap id="jsonbMap" type="org.opengauss.vo.JsonbVo">
+        <id property="id" column="id" />
+        <result property="data" column="data" typeHandler="org.opengauss.vo.JsonbTypeHandler"/>
+    </resultMap>
+    <sql id="jsonbTableName">
+        t_jsonb
+    </sql>
+    <sql id="jsonbTableNameInclude">
+        from
+        <include refid="jsonbTableName" />
+    </sql>
+    <insert id="insertOne" parameterType="jsonbVo">
+        insert into
+        <include refid="jsonbTableName" />
+        values(#{id},
+        #{data, typeHandler=JsonbTypeHandler})
+    </insert>
+    <select id="selectJsonb" resultMap="jsonbMap">
+        select *
+        <include refid="jsonbTableNameInclude" />
+        where id = #{id}
+    </select>
+    <select id="selectJsonbAll" resultMap="jsonbMap">
+        select *
+        <include refid="jsonbTableNameInclude" />
+    </select>
+</mapper>
