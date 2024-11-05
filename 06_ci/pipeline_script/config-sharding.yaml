@@ -1,0 +1,99 @@
+dataSources:
+  ds_0:
+    connectionTimeoutMilliseconds: 3600000
+    idleTimeoutMilliseconds: 60000
+    maxLifetimeMilliseconds: 1800000
+    maxPoolSize: 300
+    minPoolSize: 100
+    password: Huawei@123
+    url: jdbc:opengauss://20.20.20.52:4000/test?serverTimezone=UTC&useSSL=false&loggerLevel=OFF
+    username: test
+  ds_1:
+    connectionTimeoutMilliseconds: 3600000
+    idleTimeoutMilliseconds: 60000
+    maxLifetimeMilliseconds: 1800000
+    maxPoolSize: 300
+    minPoolSize: 100
+    password: Huawei@123
+    url: jdbc:opengauss://20.20.20.55:8888/test?serverTimezone=UTC&useSSL=false&loggerLevel=OFF
+    username: test
+rules:
+- !SHARDING
+  bindingTables:
+  - bmsql_warehouse, bmsql_customer
+  - bmsql_stock, bmsql_district, bmsql_order_line
+  broadcastTables:
+  - bmsql_item
+  defaultDatabaseStrategy:
+    standard:
+      shardingAlgorithmName: database_inline
+      shardingColumn: ds_id
+  defaultTableStrategy:
+    none: null
+  shardingAlgorithms:
+    database_inline:
+      props:
+        algorithm-expression: ds_${ds_id % 1}
+      type: INLINE
+    ds_inline_range:
+      props:
+        sharding-ranges: 1001
+      type: BOUNDARY_RANGE
+  tables:
+    bmsql_config:
+      actualDataNodes: ds_${0..1}.bmsql_config
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: cfg_id
+    bmsql_customer:
+      actualDataNodes: ds_${0..1}.bmsql_customer
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: c_w_id
+    bmsql_district:
+      actualDataNodes: ds_${0..1}.bmsql_district
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: d_w_id
+    bmsql_history:
+      actualDataNodes: ds_${0..1}.bmsql_history
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: h_w_id
+    bmsql_new_order:
+      actualDataNodes: ds_${0..1}.bmsql_new_order
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: no_w_id
+    bmsql_oorder:
+      actualDataNodes: ds_${0..1}.bmsql_oorder
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: o_w_id
+    bmsql_order_line:
+      actualDataNodes: ds_${0..1}.bmsql_order_line
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: ol_w_id
+    bmsql_stock:
+      actualDataNodes: ds_${0..1}.bmsql_stock
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: s_w_id
+    bmsql_warehouse:
+      actualDataNodes: ds_${0..1}.bmsql_warehouse
+      databaseStrategy:
+        standard:
+          shardingAlgorithmName: ds_inline_range
+          shardingColumn: w_id
+    t_order:
+      actualDataNodes: ds_${0..0}.t_order
+schemaName: sharding_db
