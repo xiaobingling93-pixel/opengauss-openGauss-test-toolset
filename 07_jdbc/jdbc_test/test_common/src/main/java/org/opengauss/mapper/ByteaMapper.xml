@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.opengauss.mapper.ByteaMapper">
+    <resultMap id="byteaMap" type="org.opengauss.vo.ByteaVo">
+        <id property="id" column="id" />
+        <result property="descdata" column="descdata"/>
+        <result property="val1" column="val1" typeHandler="org.opengauss.vo.ByteaTypeHandler"/>
+    </resultMap>
+    <sql id="byteaTableName">
+        t_bytea
+    </sql>
+    <sql id="byteaTableNameInclude">
+        from
+        <include refid="byteaTableName" />
+    </sql>
+    <select id="selectByteaById" resultMap="byteaMap">
+        select *
+        <include refid="byteaTableNameInclude" />
+        where id = #{id}
+    </select>
+    <select id="selectAll" resultMap="byteaMap">
+        select *
+        <include refid="byteaTableNameInclude"></include>
+    </select>
+    
+    <insert id="insertByteaOne" parameterType="org.opengauss.vo.ByteaVo">
+        insert into
+        <include refid="byteaTableName" />
+        values(#{id}, #{descdata}, #{val1, typeHandler=ByteaTypeHandler})
+    </insert>
+</mapper>
